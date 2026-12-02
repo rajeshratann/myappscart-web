@@ -110,7 +110,7 @@
       <div class="row" id="bookingRow" hidden><span>Booking</span><span id="booking"></span></div>
       <div class="row"><span>Reference</span><span id="reference"></span></div>
       <button class="btn" id="pay" type="button">Pay</button>
-      <p class="note">UPI, cards, net banking and wallets, processed by Razorpay.
+      <p class="note">UPI, cards, net banking and wallets, processed by <span id="processor">our payment partner</span>.
         Shubhzo never sees your card or UPI PIN.</p>
     </div>
 
@@ -134,8 +134,24 @@
     var params = new URLSearchParams(location.search);
     var paymentId = params.get('p');
     var token = params.get('t');
+    // Cashfree sends the customer back here with done=1 once they leave its checkout.
+    var returned = params.get('done') === '1';
     var view = null;
-    var checkoutLoaded = false;
+    var checkoutLoaded = {};
+    var GATEWAYS = {
+      razorpay: { label: 'Razorpay', script: 'https://checkout.razorpay.com/v1/checkout.js' },
+      cashfree: { label: 'Cashfree', script: 'https://sdk.cashfree.com/js/v3/cashfree.js' }
+    };
+
+    // The link Cashfree returns to carries the token the order was created with, which may
+    // have expired if the app has since opened a fresh link; the fresh one is kept per tab.
+    function rememberToken() {
+      try { sessionStorage.setItem('shubhzo-pay-' + paymentId, token); } catch (e) { /* private mode */ }
+    }
+    function rememberedToken() {
+      try { return sessionStorage.getItem('shubhzo-pay-' + paymentId); } catch (e) { return null; }
+    }
+    if (returned && paymentId && rememberedToken()) token = rememberedToken();
 
     function $(id) { return document.getElementById(id); }
     function show(id) {
@@ -180,13 +196,14 @@
       });
     }
 
-    function loadCheckout() {
-      if (checkoutLoaded) return Promise.resolve();
+    function loadCheckout(gateway) {
+      var g = GATEWAYS[gateway];
+      if (checkoutLoaded[gateway]) return Promise.resolve();
       return new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.onload = function () { checkoutLoaded = true; resolve(); };
-        script.onerror = function () { reject(new Error('Could not reach Razorpay. Check your connection and try again.')); };
+        script.src = g.script;
+        script.onload = function () { checkoutLoaded[gateway] = true; resolve(); };
+        script.onerror = function () { reject(new Error('Could not reach ' + g.label + '. Check your connection and try again.')); };
         document.head.appendChild(script);
       });
     }
@@ -210,8 +227,54 @@
       });
     }
 
+    function payWithCashfree() {
+      loadCheckout('cashfree').then(function () {
+        rememberToken();
+        var cashfree = window.Cashfree({ mode: view.checkoutMode === 'sandbox' ? 'sandbox' : 'production' });
+        // Cashfree takes over this tab and comes back with done=1 (the order's return_url).
+        var opened = cashfree.checkout({ paymentSessionId: view.checkoutSession, redirectTarget: '_self' });
+        if (opened && opened.then) {
+          opened.then(function (outcome) {
+            if (outcome && outcome.error) {
+              $('pay').disabled = false;
+              result('bad', 'Could not open the payment', outcome.error.message || 'Please try again.', true);
+            }
+          });
+        }
+      }).catch(function (error) {
+        $('pay').disabled = false;
+        result('bad', 'Could not open the payment', error.message, true);
+      });
+    }
+
+    // Back from Cashfree: the server asks Cashfree for the order. A payment the bank is still
+    // working on comes back PENDING, so keep asking for a little while.
+    function confirmCashfree(attempt) {
+      show('loading');
+      api('/public/checkout/' + encodeURIComponent(paymentId) + '/complete?t=' + encodeURIComponent(token), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gatewayOrderId: view.gatewayOrderId })
+      }).then(function (payment) {
+        if (payment && payment.status === 'SUCCESS') {
+          result('ok', 'Payment successful', money(view.amount, view.currency) + ' paid. Go back to the app to continue.', false);
+        } else if (attempt < 8) {
+          setTimeout(function () { confirmCashfree(attempt + 1); }, 4000);
+        } else {
+          result('bad', 'Payment not received yet',
+            'If money left your account, it will show in the app within a few minutes. Otherwise, tap Try again.', true);
+        }
+      }).catch(function (error) {
+        result('bad', 'Payment failed', error.message.replace(/\.?\s*$/, '.') + ' No money was taken.', true);
+      });
+    }
+
     function pay() {
       $('pay').disabled = true;
+      if (view.gateway === 'cashfree') {
+        payWithCashfree();
+        return;
+      }
       // The app already knows who is paying: hand Razorpay the mobile and email
       // so its contact screen is skipped. Razorpay's form has its own +91
       // picker and fills only from the bare 10-digit number.
@@ -219,7 +282,7 @@
       var email = (view.customerEmail || '').trim();
       var hasMobile = mobile.length === 10;
       var hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      loadCheckout().then(function () {
+      loadCheckout('razorpay').then(function () {
         var rzp = new window.Razorpay({
           key: view.keyId,
           order_id: view.gatewayOrderId,
@@ -271,8 +334,18 @@
             result('bad', 'This payment is closed', 'Go back to the Shubhzo app and tap Pay again.', false);
             return;
           }
-          if (!data.keyId || !data.gatewayOrderId) {
+          var ready = data.gateway === 'cashfree' ? !!data.checkoutSession : !!data.keyId;
+          if (!GATEWAYS[data.gateway] || !ready || !data.gatewayOrderId) {
             result('bad', 'Online payment is not switched on yet', 'Please try again later.', false);
+            return;
+          }
+          $('processor').textContent = GATEWAYS[data.gateway].label;
+          if (returned) {
+            // Confirm once; a reload or Try again from here should show the Pay button.
+            returned = false;
+            params.delete('done');
+            try { history.replaceState(null, '', location.pathname + '?' + params.toString()); } catch (e) { /* ignore */ }
+            confirmCashfree(0);
             return;
           }
           var stage = {
