@@ -152,6 +152,11 @@
     }
     .dl-btn.beta-btn { background: #fff; color: var(--maroon); border: 1.5px solid var(--maroon); box-shadow: none; }
     .dl-btn.beta-btn:hover { background: rgba(142,21,55,0.07); }
+    .beta-alt { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+    .beta-help { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+    .beta-help summary { cursor: pointer; font-weight: 700; color: var(--maroon); }
+    .beta-help ol { margin: 8px 0 0; padding-left: 20px; }
+    .beta-help li { margin: 4px 0; }
     .beta-list { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
     .beta-list li { margin: 4px 0; }
     .dl-note code {
@@ -1049,14 +1054,24 @@
   </div>
   <div class="dl-card beta" id="beta">
     <span class="dl-os">Beta<span class="beta-tag">Test build</span></span>
-    <span class="dl-req">Android 6.0 or newer · the newest features, before everyone else</span>
-    <a class="dl-btn beta-btn" href="https://github.com/rajeshratann/myappscart-web/releases/download/shubhzo-beta-1.0.26/Shubhzo-Beta-1.0.26-android.apk">Download Beta .apk — 99 MB</a>
+    <span class="dl-req">Android 7.0 or newer · the newest features, before everyone else</span>
+    <a class="dl-btn beta-btn" href="https://github.com/rajeshratann/myappscart-web/releases/download/shubhzo-beta-1.0.26/Shubhzo-Beta-1.0.26-arm64.apk">Download Beta .apk — 37 MB</a>
+    <span class="beta-alt">Older phone (32-bit) and that one won't install? <a href="https://github.com/rajeshratann/myappscart-web/releases/download/shubhzo-beta-1.0.26/Shubhzo-Beta-1.0.26-armv7.apk">Get this version instead — 34 MB</a></span>
     <ul class="beta-list">
       <li>Installs as a separate app, <strong>Shubhzo Staging</strong>, beside the regular one.</li>
       <li>Runs on test data only. No real bookings, payments, SMS or e-mail.</li>
       <li>Things may change or break. Please tell us what you find.</li>
     </ul>
-    <span class="dl-meta">Version 1.0.26 beta<br>SHA-256 bf46c9eac56c045638084aa137c88245aea2f61efc9071aef0f96cf6a13b07e5</span>
+    <details class="beta-help">
+      <summary>Seeing “App not installed”?</summary>
+      <ol>
+        <li>Free up at least 200 MB on the phone, then try again.</li>
+        <li>Open the file once the download has fully finished, from <strong>Downloads</strong>, not from the browser’s progress bar.</li>
+        <li>If Play Protect asks, tap <strong>More details → Install anyway</strong>.</li>
+        <li>Still failing? Uninstall any older <strong>Shubhzo Staging</strong> and install again (the regular Shubhzo app can stay).</li>
+      </ol>
+    </details>
+    <span class="dl-meta">Version 1.0.26 beta<br>SHA-256 (64-bit) 6c003436900aa2b141f280e0e2d48f7250ed20fe72c79391c9330ecdb8f0f0aa<br>SHA-256 (32-bit) e169635d6ff2a467113fefaca0cb3be06b77b92afa82014e0cb9a0994d94e05b</span>
   </div>
 </div>
 
