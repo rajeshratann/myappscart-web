@@ -142,6 +142,18 @@
       margin-top: 12px; font-size: 12px; color: var(--faint);
       font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
     }
+    .dl-cards { display: flex; flex-wrap: wrap; gap: 18px; }
+    .dl-cards .dl-card { flex: 1 1 320px; }
+    .dl-card.beta { border: 1.5px dashed var(--maroon); background: rgba(142,21,55,0.03); }
+    .beta-tag {
+      display: inline-block; margin-left: 8px; vertical-align: 2px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      color: #fff; background: #d9822b; border-radius: 10px; padding: 2px 8px;
+    }
+    .dl-btn.beta-btn { background: #fff; color: var(--maroon); border: 1.5px solid var(--maroon); box-shadow: none; }
+    .dl-btn.beta-btn:hover { background: rgba(142,21,55,0.07); }
+    .beta-list { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+    .beta-list li { margin: 4px 0; }
     .dl-note code {
       background: rgba(142,21,55,0.07); padding: 1px 6px;
       border-radius: 5px; font-size: 13px; word-break: break-all;
@@ -406,6 +418,7 @@
     <div class="hero-cta">
       <a class="store" href="#download">Download for Android</a>
       <a class="store ghost" href="/apps/shubhzo/tutorial.html">Read the full tutorial →</a>
+      <a class="store ghost" href="#beta">Try the Beta</a>
     </div>
     <p class="store-note">Android · install from the file today · Google Play to follow</p>
   </div>
@@ -1027,12 +1040,25 @@
   <h2>Download Shubhzo</h2>
   <p class="lead">One install carries both apps — plan an event, or grow your business. Choose your side on the second screen.</p>
 
+<div class="dl-cards">
   <div class="dl-card">
     <span class="dl-os">Android</span>
     <span class="dl-req">Android 6.0 or newer · installs from the file</span>
     <a class="dl-btn" href="https://github.com/rajeshratann/myappscart-web/releases/download/shubhzo-v1.0.24/Shubhzo-1.0.24-android.apk">Download .apk — 101 MB</a>
     <span class="dl-meta">Version 1.0.24 · works on every Android phone, old or new. Installs over earlier versions.<br>SHA-256 5417f8031b7513a207670dc7532b121a3fffc9a0511e996966cc664564472805</span>
   </div>
+  <div class="dl-card beta" id="beta">
+    <span class="dl-os">Beta<span class="beta-tag">Test build</span></span>
+    <span class="dl-req">Android 6.0 or newer · the newest features, before everyone else</span>
+    <a class="dl-btn beta-btn" href="https://github.com/rajeshratann/myappscart-web/releases/download/shubhzo-beta-1.0.26/Shubhzo-Beta-1.0.26-android.apk">Download Beta .apk — 99 MB</a>
+    <ul class="beta-list">
+      <li>Installs as a separate app, <strong>Shubhzo Staging</strong>, beside the regular one.</li>
+      <li>Runs on test data only. No real bookings, payments, SMS or e-mail.</li>
+      <li>Things may change or break. Please tell us what you find.</li>
+    </ul>
+    <span class="dl-meta">Version 1.0.26 beta<br>SHA-256 bf46c9eac56c045638084aa137c88245aea2f61efc9071aef0f96cf6a13b07e5</span>
+  </div>
+</div>
 
   <div class="note dl-note">
     <strong>Signing in.</strong> Enter your mobile number and the one-time code we send by SMS
