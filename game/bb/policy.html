@@ -132,13 +132,15 @@
     <h2><span class="num">1</span> Overview</h2>
     <p>
       This Privacy Policy describes how <strong>Brain Battle</strong> ("the App", "we", "us") handles
-      your information. Brain Battle is a single-player brain-training game featuring Word Connect,
-      Number Puzzle, Memory Match, and Color Challenge.
+      your information. Brain Battle is a brain-training game featuring Word Connect, Number
+      Puzzle, Memory Match, Color Challenge, Ball Sort and Sudoku.
     </p>
     <div class="highlight">
-      Brain Battle does <strong>not</strong> require an account, does <strong>not</strong> collect
-      your name, email, or any personally identifiable information, and does <strong>not</strong>
-      operate its own servers. All game progress is stored locally on your device.
+      You can play Brain Battle <strong>without an account</strong>; your progress then stays on
+      your device only. If you choose to <strong>sign in</strong> with Google, Facebook or Apple,
+      we store a small profile and your game progress in the cloud so you can restore it and play
+      with friends. You can delete your account and all of its data at any time from inside the
+      App (see <a href="#deletion">Data Retention &amp; Deletion</a>).
     </div>
     <p>By installing or using Brain Battle, you agree to this policy.</p>
   </div>
@@ -156,8 +158,37 @@
       <li>Achievement badges and unlocks</li>
       <li>App settings (theme, sound preferences)</li>
     </ul>
-    <p>This data is stored using the Hive database on your device only. It is never transmitted to
-    our servers.</p>
+    <p>If you play without signing in, this data stays on your device only and is never
+    transmitted to us.</p>
+
+    <p><strong>If you sign in (optional):</strong></p>
+    <p>When you sign in with Google, Facebook or Apple, the sign-in provider shares your basic
+    profile with us. We store the following in Google Firebase:</p>
+    <ul>
+      <li><strong>Account identifiers:</strong> a unique user ID and the email address your
+        provider shares (kept by Firebase Authentication; never shown to other players)</li>
+      <li><strong>Public profile:</strong> your first name (or a name you choose), your profile
+        photo link, and your 6-character friend code</li>
+      <li><strong>Game statistics:</strong> levels completed per game, total stars, your position
+        on each Sudoku track and the number of new levels cleared this week</li>
+      <li><strong>Cloud save:</strong> the game data listed above (progress, coins, streak,
+        achievements, daily challenges), so it can be restored on another device</li>
+      <li><strong>Friends &amp; gifts:</strong> the list of friends you added and coin gifts sent
+        between friends</li>
+    </ul>
+    <p>From Facebook we request only <code>public_profile</code> and <code>email</code>. We do
+    not post to Facebook, read your Facebook friends list, or access any other Facebook data.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2b</span> How Your Information Is Used &amp; Shared</h2>
+    <ul>
+      <li>To save and restore your progress across devices.</li>
+      <li>To show <strong>friends you have added</strong> (by exchanging friend codes) your name,
+        photo and game statistics on level maps and leaderboards, and to let you send each other
+        gifts. Players who are not your friends cannot browse or search for you.</li>
+      <li>We do <strong>not</strong> sell your personal information or share it with advertisers.</li>
+    </ul>
   </div>
 
   <div class="card">
@@ -179,6 +210,23 @@
         </a>
       </li>
     </ul>
+
+    <p><strong>Google Firebase (Authentication &amp; Cloud Firestore)</strong></p>
+    <p>
+      Used only if you sign in, to manage your account and store the data described above.
+      Data is stored on Google Cloud servers.
+      <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">
+        Firebase privacy information</a>
+    </p>
+
+    <p><strong>Sign in with Google, Facebook (Meta) or Apple</strong></p>
+    <p>
+      If you choose one of these sign-in options, the provider processes your sign-in under its
+      own policy:
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>,
+      <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta</a>,
+      <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a>.
+    </p>
 
     <p><strong>Google Play In-App Purchases</strong></p>
     <p>
@@ -224,17 +272,24 @@
     </p>
   </div>
 
-  <div class="card">
+  <div class="card" id="deletion">
     <h2><span class="num">6</span> Data Retention &amp; Deletion</h2>
     <p>
-      Since all game data is stored locally on your device, you can delete all data at any time by
-      uninstalling the App. Uninstalling Brain Battle permanently removes all locally stored game
-      progress, coins, settings, and purchases from your device.
+      <strong>Without an account:</strong> all game data is stored on your device. Uninstalling
+      Brain Battle permanently removes it.
     </p>
     <p>
-      We do not maintain any server-side user records, so there is nothing to request deletion of
-      on our end.
+      <strong>With an account:</strong> we keep your account data for as long as your account
+      exists. You can delete your account and <strong>all</strong> associated data at any time:
     </p>
+    <ul>
+      <li>In the App: <strong>Profile icon → Account → Delete account</strong>. This immediately
+        removes your profile, cloud save, friend links, gifts and friend code, and deletes your
+        sign-in account.</li>
+      <li>Or email <a href="mailto:support@myappscart.com">support@myappscart.com</a> from the
+        address linked to your account and we will delete it within 30 days.</li>
+    </ul>
+    <p>Full instructions: <a href="/game/bb/data-deletion.html">Data deletion instructions</a>.</p>
   </div>
 
   <div class="card">
@@ -249,7 +304,7 @@
       <tbody>
         <tr style="border-top:1px solid #e5e7eb;">
           <td style="padding:8px 10px;"><code>INTERNET</code></td>
-          <td style="padding:8px 10px;">Loading advertisements via AdMob</td>
+          <td style="padding:8px 10px;">Loading advertisements, and sign-in and cloud save if you choose to sign in</td>
         </tr>
         <tr style="border-top:1px solid #e5e7eb;">
           <td style="padding:8px 10px;"><code>POST_NOTIFICATIONS</code></td>
@@ -270,12 +325,13 @@
   <div class="card">
     <h2><span class="num">8</span> Security</h2>
     <p>
-      We take reasonable precautions to protect your information. As all data is stored locally
-      on your device, its security is primarily governed by your device's own security features
-      (screen lock, encryption, etc.).
+      We take reasonable precautions to protect your information. Data on your device is protected
+      by your device's own security features (screen lock, encryption, etc.).
     </p>
     <p>
-      No internet data transmission or external server storage is performed by Brain Battle itself.
+      If you sign in, data is sent over encrypted connections (HTTPS) to Google Firebase, and
+      access rules ensure that only you can read your cloud save, and only signed-in players can
+      read a profile by its exact ID (no one can list or search all players).
     </p>
   </div>
 
@@ -304,10 +360,11 @@
     <p>We aim to respond to all inquiries within 5 business days.</p>
   </div>
 
-  <p class="updated">Last Updated: June 13, 2026</p>
+  <p class="updated">Last Updated: December 8, 2026</p>
 
   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;">
     <a href="/game/bb/" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">← Brain Battle Home</a>
+    <a href="/game/bb/data-deletion.html" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">Delete My Data</a>
     <a href="/game/bb/terms.html" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">Terms of Service</a>
     <a href="/game/bb/support.html" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">Support</a>
   </div>

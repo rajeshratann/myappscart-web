@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Battle – Delete Your Data</title>
+  <style>
+    :root {
+      --primary: #5B7CFA;
+      --accent: #FFB020;
+      --bg: #f5f6ff;
+      --surface: #ffffff;
+      --text: #1B1F2A;
+      --muted: #6b7280;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    header .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      margin-top: 6px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2 .num {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    p { margin-bottom: 10px; color: #374151; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    li { margin-bottom: 6px; color: #374151; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      background: #eef0ff;
+      color: var(--primary);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 4px 4px 4px 0;
+    }
+    .highlight {
+      background: #fff8e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .updated {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 40px;
+    }
+    footer {
+      background: var(--text);
+      color: #adb5bd;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+    footer a { color: #adb5bd; }
+    @media (max-width: 500px) {
+      .card { padding: 20px 16px; }
+      header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="icon">🧠⚡</div>
+  <h1>Brain Battle</h1>
+  <p>Data Deletion Instructions</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2><span class="num">1</span> Delete your account in the app (instant)</h2>
+    <p>If you signed in to Brain Battle with Google, Facebook or Apple:</p>
+    <ul>
+      <li>Open <strong>Brain Battle</strong>.</li>
+      <li>Tap the <strong>profile icon</strong> at the top of the home screen to open
+        <strong>Account</strong>.</li>
+      <li>Scroll down and tap <strong>Delete account</strong>.</li>
+      <li>Confirm, then sign in once more with the same provider when asked (this proves it is
+        you).</li>
+    </ul>
+    <div class="highlight">
+      This immediately and permanently deletes your profile (name, photo link, friend code), your
+      cloud save, your game statistics, your friend links and gifts, and your sign-in account.
+      It cannot be undone.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> Or ask us to delete it</h2>
+    <p>
+      If you no longer have the app installed, email
+      <a href="mailto:support@myappscart.com?subject=Brain%20Battle%20data%20deletion">support@myappscart.com</a>
+      with the subject <strong>"Brain Battle data deletion"</strong>. Send it from the email
+      address of the Google, Facebook or Apple account you signed in with, so we can find and
+      verify your account. We will delete all of your data within <strong>30 days</strong> and
+      confirm by email.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span> Remove Brain Battle from Facebook</h2>
+    <p>
+      If you signed in with Facebook, you can also remove the app's access in Facebook:
+      <strong>Settings &amp; privacy → Settings → Apps and websites → Brain Battle → Remove</strong>.
+      Then use option 1 or 2 above to delete the data we stored.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span> Played without an account?</h2>
+    <p>
+      Then we hold no data about you. Your progress is stored only on your device; uninstalling
+      Brain Battle removes it permanently.
+    </p>
+  </div>
+
+  <p class="updated">Last Updated: December 8, 2026</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;">
+    <a href="/game/bb/" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">← Brain Battle Home</a>
+    <a href="/game/bb/policy.html" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">Privacy Policy</a>
+    <a href="/game/bb/support.html" style="background:#e8ebff;color:#5B7CFA;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;">Support</a>
+  </div>
+
+</main>
+<footer>
+  <p>&copy; 2026 MyAppsCart. All rights reserved.</p>
+  <p>A <a href="https://kirosys.in" target="_blank" rel="noopener">Kirosys Technology</a> company</p>
+  <p style="margin-top:6px;">
+    <a href="https://myappscart.com">myappscart.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
