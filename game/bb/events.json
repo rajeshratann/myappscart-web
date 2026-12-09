@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "_help": "Brain Battle festival calendar. Dates: MM-DD repeats yearly, YYYY-MM-DD is one-off (inclusive, phone's local date). backdrop: an https image (~1080x1920 jpg, under 4 MB) or an assets/ path bundled in the app; null keeps the normal background. effect: snow | confetti | none. Entries with the same id as a built-in festival replace it. Phones re-read this file at most every 12 hours.",
+  "events": [
+    {
+      "id": "christmas",
+      "start": "12-20",
+      "end": "12-26",
+      "backdrop": "assets/images/backgrounds/festival/christmas.jpg",
+      "effect": "snow",
+      "greeting": "Merry Christmas! 🎄",
+      "accent": "#DC2626",
+      "accent2": "#15803D"
+    },
+    {
+      "id": "new_year",
+      "start": "12-31",
+      "end": "01-01",
+      "backdrop": null,
+      "effect": "confetti",
+      "greeting": "Happy New Year! 🎉",
+      "accent": "#7C3AED",
+      "accent2": "#DB2777"
+    }
+  ]
+}
