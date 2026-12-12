@@ -391,7 +391,7 @@
       <span class="badge">🆓 Free to start</span>
     </div>
     <a class="store" href="https://github.com/rajeshratann/myappscart-web/releases/download/chandakhata-v1.0.9/ChandaKhata-1.0.9-android-arm64.apk">⬇ Download for Android · v1.0.9</a>
-    <p class="store-note">Free · 51 MB · <a href="#download">Install help &amp; other phones</a> · <a href="#pricing">See pricing</a></p>
+    <p class="store-note">Free · 51 MB · <a href="#download">Install help &amp; other phones</a> · <a href="#get-app">iPhone: App Store</a> · <a href="#pricing">See pricing</a></p>
   </div>
 </div>
 
@@ -657,10 +657,15 @@
 </section>
 
 <!-- Download -->
+<!-- Get the app: QR + download buttons (Android / iOS). Put the App Store link in data-ios. -->
+<section id="get-app">
+  <div class="get-app" data-name="ChandaKhata" data-android-from="#download a[href$='.apk']" data-ios="https://apps.apple.com/us/app/chandakhata-chanda-khata/id6843880141"></div>
+</section>
+
 <section id="download" style="padding-top:0;">
   <div class="dl">
     <h2><span lang="hi">डाउनलोड करें</span> · Download for Android</h2>
-    <p>ChandaKhata 1.0.9 for Android 7.0 and newer. Google Play listing is coming; until then install it directly from here.</p>
+    <p>ChandaKhata 1.0.9 for Android 7.0 and newer. Google Play listing is coming; until then install it directly from here. On iPhone or iPad? <a href="#get-app">Get it on the App Store</a>.</p>
     <a class="mailbtn" href="https://github.com/rajeshratann/myappscart-web/releases/download/chandakhata-v1.0.9/ChandaKhata-1.0.9-android-arm64.apk">⬇ Download APK — 63 MB</a>
     <p style="margin-top:14px;font-size:14px;">For most phones from the last 7 years. Older 32-bit phone? <a href="https://github.com/rajeshratann/myappscart-web/releases/download/chandakhata-v1.0.9/ChandaKhata-1.0.9-android-armv7.apk">Get the armv7 APK (55 MB)</a>.</p>
     <ol style="text-align:left;max-width:520px;margin:18px auto 0;line-height:1.7;font-size:15px;">
@@ -728,5 +733,7 @@
   });
 })();
 </script>
+<script src="/assets/qrcode.js" defer></script>
+<script src="/assets/get-app.js" defer></script>
 </body>
 </html>
