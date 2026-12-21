@@ -19,6 +19,11 @@
     .couponform label:not(.opt){display:grid;gap:6px;font-weight:600;font-size:14px}
     .couponform input[type=email],.couponform input[type=tel],.couponform input[name=name]{font:inherit;padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff}
     .couponform button{border:0;cursor:pointer;justify-self:start}
+    .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:26px}
+    .vid{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+    .vid p{padding:12px 16px;font-size:14.5px;color:var(--muted)}
+    .vidlinks{text-align:center;margin-top:18px;font-size:14.5px;color:var(--muted)}
     .couponmsg{min-height:1.4em;font-weight:600;color:var(--saffron-d)}
     :root {
       --saffron:   #E65100;
@@ -391,7 +396,7 @@
       <span class="badge">🆓 Free to start</span>
     </div>
     <a class="store" href="https://github.com/rajeshratann/myappscart-web/releases/download/chandakhata-v1.0.9/ChandaKhata-1.0.9-android-arm64.apk">⬇ Download for Android · v1.0.9</a>
-    <p class="store-note">Free · 51 MB · <a href="#download">Install help &amp; other phones</a> · <a href="#get-app">iPhone: App Store</a> · <a href="#pricing">See pricing</a></p>
+    <p class="store-note">Free · 51 MB · <a href="#download">Install help &amp; other phones</a> · <a href="#get-app">iPhone: App Store</a> · <a href="#pricing">See pricing</a> · <a href="#tutorials">Video tutorials</a></p>
   </div>
 </div>
 
@@ -565,6 +570,23 @@
     <div class="role"><b>Collector</b><span>Records donations and pledges, hands over cash.</span></div>
     <div class="role"><b>Member</b><span>Follows the event and its accounts.</span></div>
   </div>
+</section>
+
+<!-- Video tutorials -->
+<section id="tutorials">
+  <h2><span lang="hi">वीडियो से सीखें</span><span class="en">Learn it on video</span></h2>
+  <p style="text-align:center;color:var(--muted);max-width:680px;margin:0 auto;">Five short episodes walk through every feature, from the first event to closing the accounts. Watch in Hindi or English.</p>
+  <div class="vids">
+    <div class="vid">
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLARvfqcqBvZA" title="ChandaKhata tutorial in Hindi" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <p><b lang="hi">हिन्दी</b> · 5 episodes · <a href="https://www.youtube.com/playlist?list=PLARvfqcqBvZA" target="_blank" rel="noopener">Open on YouTube</a></p>
+    </div>
+    <div class="vid">
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ1HItjaiSt0" title="ChandaKhata tutorial in English" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <p><b>English</b> · 5 episodes · <a href="https://www.youtube.com/playlist?list=PLQ1HItjaiSt0" target="_blank" rel="noopener">Open on YouTube</a></p>
+    </div>
+  </div>
+  <p class="vidlinks">Got a minute? Watch the Shorts: <a href="https://www.youtube.com/playlist?list=PLeUujDHIWpiM" target="_blank" rel="noopener" lang="hi">हिन्दी</a> · <a href="https://www.youtube.com/playlist?list=PLG5f-IGW-7gw" target="_blank" rel="noopener">English</a></p>
 </section>
 
 <!-- Pricing -->
