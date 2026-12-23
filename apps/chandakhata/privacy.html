@@ -122,7 +122,7 @@
 <main>
 
   <div class="stamp">
-    📅 &nbsp;<strong>Last updated:</strong> 29 October 2026 &nbsp;·&nbsp; Applies to the ChandaKhata app and its public receipt and accounts pages.
+    📅 &nbsp;<strong>Last updated:</strong> 23 December 2026 &nbsp;·&nbsp; Applies to the ChandaKhata app and its public receipt and accounts pages.
   </div>
 
   <div class="card">
@@ -158,7 +158,7 @@
     <p>When a collector taps the 📍 button next to a donor's address, the app reads the phone's current location once, turns it into a postal address on the phone, and fills the address box. Only that address text is saved, and only if the collector keeps it. GPS coordinates are not stored or sent to us, and the app never uses location in the background. Android or iOS asks for permission the first time; you can say no and type the address instead.</p>
     <h3>Google Drive backup (only if you turn it on)</h3>
     <p>In Backup, you can choose a Google account to back up the events you organize: event details, donors, receipts, expenses and handovers. The backup is saved in a hidden app folder in <strong>your own Google Drive</strong>. ChandaKhata asks only for the <code>drive.appdata</code> permission, so it can see and change only its own backup file. It cannot see any other file in your Drive. We do not keep a copy of your Drive data. The backup is read only when you tap Restore, to bring back records that are missing from your account. You can turn backups off at any time. You can remove ChandaKhata's access in your Google Account under "Third-party apps &amp; services", which also lets you delete its hidden data.</p>
-    <p>We do not read your contact list or track your location. Free-plan users see ads from Google AdMob (see "Who processes it" below).</p>
+    <p>We do not read your contact list or track your location. Free-plan users see ads from Google AdMob, and on Android the Meta SDK counts installs that came from our Facebook and Instagram ads (see "Who processes it" below).</p>
   </div>
 
   <div class="card">
@@ -210,6 +210,11 @@
             <td><strong>Google AdMob</strong></td>
             <td>Ads shown to users on the free plan (never on Premium, never on receipts or public pages)</td>
             <td>Device advertising ID, approximate location from IP, and ad interaction data, collected by the Google Mobile Ads SDK under Google's policies. We never send donor names, phone numbers, amounts or any event records to advertisers. Where required (e.g. EEA/UK) you are asked for consent, and Settings offers "Ad privacy options".</td>
+          </tr>
+          <tr>
+            <td><strong>Meta (Facebook SDK, Android)</strong></td>
+            <td>Measuring whether our ads on Facebook and Instagram led to an install</td>
+            <td>Device advertising ID, device and app version, and two events with no details attached: the app was installed or opened, and an event was created. We never send names, phone numbers, amounts, receipts or any event records to Meta. You can reset or delete your advertising ID in your phone's Google settings.</td>
           </tr>
         </tbody>
       </table>
