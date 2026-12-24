@@ -47,7 +47,7 @@
 
 <main>
 
-  <p class="effective">Effective date: July 12, 2026 &nbsp;·&nbsp; Last updated: November 26, 2026</p>
+  <p class="effective">Effective date: July 12, 2026 &nbsp;·&nbsp; Last updated: December 24, 2026</p>
 
   <div class="card">
     <h2>Overview</h2>
@@ -69,7 +69,8 @@
       If you choose <strong>Guest</strong> at the sign-in screen, the App never creates an account and
       never uploads your progress or any personal data to us. Progress (coins, gems, unlocked levels,
       puzzle history, game history, settings) is stored only in the app's private storage on your
-      device and is deleted if you uninstall the App. Ads are still shown, as described below.
+      device and is deleted if you uninstall the App. Ads are still shown and, on Android, installs by
+      adults are still measured, as described below.
     </p>
   </div>
 
@@ -95,11 +96,14 @@
     <p>We never see your Apple or Google password — sign-in is handled entirely by Apple's, Google's or Play Games' own sign-in flow.</p>
     <h3>Automatically collected</h3>
     <ul>
-      <li><strong>Advertising identifiers</strong> — Google AdMob may collect an advertising ID and device/usage data to select and measure ads. Because ChessVerse may be played by children as well as adults, <strong>every ad request is marked child-directed and only non-personalized, general-audience ads are served — to every player, regardless of age.</strong> The App does not track you across other companies' apps or websites, and on iPhone and iPad it never asks for permission to.</li>
+      <li><strong>Advertising identifiers</strong> — Google AdMob may collect an advertising ID and device/usage data to select and measure ads. Because ChessVerse may be played by children as well as adults, <strong>every ad request is marked child-directed and only non-personalized, general-audience ads are served — to every player, regardless of age.</strong></li>
+      <li><strong>Install measurement, adults on Android only</strong> — we advertise ChessVerse on Facebook and Instagram. If you are on Android and the birth year you gave shows that you are 18 or over, the Meta (Facebook) SDK tells Meta when the App is installed and opened, so we can see whether those ads led to an install. Meta receives your advertising ID, an identifier the SDK creates for this installation, and basic details of your device and the App, such as model, Android version, language, time zone, mobile carrier, screen size, storage size and app version. We do not send Meta your name, email, birth year, account, games, messages or purchases. For anyone younger, anyone who has not answered, and everyone on iPhone and iPad, the Meta SDK never runs and Meta receives nothing from the App. Meta may link this information to other information it holds about you, as described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's Privacy Policy</a>.</li>
+      <li><strong>iPhone and iPad</strong> — the App does not track you across other companies' apps or websites, and never asks for permission to.</li>
       <li><strong>Purchases</strong> — if you buy the optional "Remove Ads" subscription or a gem pack, Google Play or the App Store sends us a record of the purchase. We verify it on our server and keep it, linked to your account, so your purchase is honoured and can't be credited twice. We never see your payment details.</li>
     </ul>
     <h3>Kept only on your device</h3>
     <ul>
+      <li>Your birth year, which the Android version asks for once. We use it only to decide whether install measurement, described above, may run. It is never sent to us or to Meta. If you use Android's own backup, it may be included in that backup in your Google account.</li>
       <li>Your game history (including games you export as PGN)</li>
       <li>Daily reminder notifications, which are scheduled on your device and never sent to us</li>
       <li>Pass &amp; Play games and the player names you type for them</li>
@@ -131,6 +135,7 @@
       <li>To let you add friends, chat with them and play online</li>
       <li>To send the notifications you have allowed</li>
       <li>To show non-personalized, family-safe ads via Google AdMob</li>
+      <li>To measure whether our own ads on Facebook and Instagram lead to installs (Android, players aged 18 or over only)</li>
       <li>To honour the "Remove Ads" subscription, gem packs you buy, or a redeemed coupon code</li>
       <li>To respond to support requests</li>
     </ul>
@@ -146,6 +151,7 @@
       <li><strong>Google Sign-In</strong> — optional authentication</li>
       <li><strong>Google Play Games Services</strong> — optional authentication on Android</li>
       <li><strong>Google AdMob</strong> — advertising (banner, interstitial, rewarded), always non-personalized</li>
+      <li><strong>Meta (Facebook) SDK</strong> — install and app-open measurement on Android, only for players aged 18 or over</li>
       <li><strong>Google Play Billing</strong> — the optional Remove Ads subscription and gem packs on Android</li>
       <li><strong>App Store In-App Purchase</strong> (Apple) — the optional Remove Ads subscription and gem packs on iPhone and iPad</li>
     </ul>
@@ -159,7 +165,12 @@
       not friends can only exchange preset phrases; typed messages are only possible between players
       who have both accepted a friend request, and any friend can be removed or blocked at any time.
       As described above, every ad shown in the App is treated as child-directed and non-personalized,
-      for every player, regardless of age, since the App has no age-verification step.
+      for every player, regardless of age.
+    </p>
+    <p>
+      The Android version asks every player for their birth year once, before anything else. The Meta SDK
+      stays off unless the answer shows that the player is 18 or over, so we do not send Meta any
+      information about players who tell us they are younger. The App is otherwise the same for everyone.
     </p>
     <p>
       If you are a parent or guardian and believe your child has an account with personal data (from
@@ -178,6 +189,7 @@
       <li><strong>Turn notifications off</strong> anytime in your device's settings</li>
       <li><strong>Restore purchases</strong> in the App, and <strong>manage/cancel your subscription</strong> through the Google Play Store app (Play Store → Payments &amp; subscriptions) or, on iPhone and iPad, Settings → your name → Subscriptions</li>
       <li><strong>Opt out of personalized advertising</strong> — not applicable here, since the App never requests personalized ads for anyone</li>
+      <li><strong>Reset or delete your advertising ID</strong> on Android in your device's settings (usually Settings → Privacy → Ads). Once it is deleted, apps, including ChessVerse and Meta, no longer receive it</li>
     </ul>
   </div>
 
