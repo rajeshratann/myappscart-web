@@ -5,20 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HisabNova — Payment</title>
 <!--
-  Razorpay Standard Checkout, served from myappscart.com.
+  Pays for a HisabNova plan with Cashfree.
 
-  This page used to be returned by the Cloud Function that creates the order,
-  which was simpler but wrong: Razorpay validates the domain the checkout page
-  is served from against the merchant's registered websites, and refuses the
-  payment otherwise —
-
-      payment attempted ... from web domain -
-      asia-south1-hisabnova.cloudfunctions.net has failed as it is not registered
-
-  A *.cloudfunctions.net subdomain is not something a merchant can register, and
-  it has no terms or refund policy on it either. The product site does. So the
-  page lives here and fetches what it needs from the function over CORS; the
-  API call's domain is not what Razorpay checks, only the page's.
+  Served from myappscart.com because Cashfree only opens on domains whitelisted
+  for the merchant. Everything it needs comes from the backend, keyed by the
+  order id. It never decides whether a payment went through: Cashfree sends the
+  shopkeeper back here, and the backend asks Cashfree.
 -->
 <style>
   :root { color-scheme: light dark; }
@@ -57,107 +49,113 @@
     <p class="note" id="note">One moment.</p>
   </div>
 
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <script>
 (function () {
   var API = 'https://asia-south1-hisabnova.cloudfunctions.net';
   var button = document.getElementById('pay');
   var note = document.getElementById('note');
+  var params = new URLSearchParams(location.search);
+  var orderId = params.get('orderId');
+  // Cashfree comes back here with done=1 once its own page is finished.
+  var returned = params.get('done') === '1';
 
+  function show(id, text) { document.getElementById(id).textContent = text; }
   function say(text, kind) {
     note.textContent = text;
     note.className = 'note' + (kind ? ' ' + kind : '');
   }
 
-  var orderId = new URLSearchParams(location.search).get('orderId');
-  if (!orderId) { say('This link is missing its order.', 'error'); return; }
+  function status() {
+    return fetch(API + '/orderStatus?orderId=' + encodeURIComponent(orderId))
+      .then(function (r) {
+        return r.json().then(function (order) {
+          if (!r.ok) throw new Error(order.message || 'order not found');
+          return order;
+        });
+      });
+  }
 
-  fetch(API + '/orderStatus?orderId=' + encodeURIComponent(orderId))
-    .then(function (r) { return r.json(); })
-    .then(function (cfg) {
-      if (!cfg || !cfg.keyId) throw new Error('order not found');
+  function done() {
+    button.hidden = true;
+    show('amount', '\u2713');
+    say('Payment confirmed. You can close this window and return to HisabNova.', 'done');
+  }
 
-      // Already settled — someone reopened the link after paying. Saying so
-      // beats charging them a second time.
-      if (cfg.paid) {
-        document.getElementById('plan').textContent = 'Already paid';
-        document.getElementById('amount').textContent = '✓';
-        say('This payment is done. Return to HisabNova.', 'done');
+  // A bank can take a while. Never says "failed" while it is only unconfirmed:
+  // that is how somebody pays twice.
+  function confirm(attempt) {
+    say('Confirming your payment\u2026');
+    status().then(function (order) {
+      if (order.paid) return done();
+      if (attempt < 8) {
+        setTimeout(function () { confirm(attempt + 1); }, 4000);
         return;
       }
+      offer(order);
+      say('No payment received yet. If money left your account, HisabNova will ' +
+        'pick it up by itself \u2014 do not pay again. Otherwise, tap Pay now.');
+    }).catch(function () {
+      if (attempt < 8) {
+        setTimeout(function () { confirm(attempt + 1); }, 4000);
+      } else {
+        say('Could not check the payment. If money left your account, HisabNova ' +
+          'will pick it up by itself \u2014 do not pay again.', 'error');
+      }
+    });
+  }
 
-      var months = cfg.months || 1;
-      var period = months === 1 ? '1 month' : months + ' months';
-      var rupees = (cfg.amount / 100).toLocaleString('en-IN', {
-        minimumFractionDigits: 2, maximumFractionDigits: 2
-      });
-      document.getElementById('title').textContent = 'HisabNova ' + cfg.planLabel;
-      document.getElementById('plan').textContent = period + ' of ' + cfg.planLabel;
-      document.getElementById('amount').textContent = '₹' + rupees;
-      say('You will return to the app once this is done.');
+  function offer(order) {
+    if (order.status !== 'ACTIVE') {
+      say('This payment window has closed. Start the payment again from HisabNova.', 'error');
+      return;
+    }
+    button.disabled = false;
+    button.onclick = function () { pay(order); };
+  }
+
+  function pay(order) {
+    button.disabled = true;
+    say('Opening Cashfree\u2026');
+    if (!window.Cashfree) {
       button.disabled = false;
-
-      var razorpay = new Razorpay({
-        key: cfg.keyId,
-        order_id: orderId,
-        amount: cfg.amount,
-        currency: cfg.currency || 'INR',
-        name: 'HisabNova',
-        description: period + ' of ' + cfg.planLabel,
-        theme: { color: '#143176' },
-        prefill: cfg.prefill || {},
-        handler: function (payment) {
-          button.disabled = true;
-          say('Confirming your payment…');
-          fetch(API + '/verifyPayment', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              razorpay_order_id: payment.razorpay_order_id,
-              razorpay_payment_id: payment.razorpay_payment_id,
-              razorpay_signature: payment.razorpay_signature
-            })
-          })
-            .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
-            .then(function (res) {
-              if (res.ok) {
-                say('Payment confirmed. You can close this window and return to HisabNova.', 'done');
-              } else {
-                say((res.body && res.body.message) ||
-                  'We could not confirm this payment. Contact support with payment id ' +
-                  payment.razorpay_payment_id + '.', 'error');
-              }
-            })
-            .catch(function () {
-              // The money left their account; "failed" here would be a lie.
-              say('Payment taken, but confirmation did not reach us. Reopen ' +
-                'HisabNova — it checks again. Payment id: ' +
-                payment.razorpay_payment_id, 'error');
-            });
-        },
-        modal: {
-          ondismiss: function () {
-            button.disabled = false;
-            say('Payment cancelled. Nothing has been charged.');
-          }
+      say('Could not load Cashfree. Check the internet and try again. Nothing has been charged.', 'error');
+      return;
+    }
+    window.Cashfree({ mode: order.mode })
+      .checkout({ paymentSessionId: order.sessionId, redirectTarget: '_self' })
+      .then(function (outcome) {
+        if (outcome && outcome.error) {
+          button.disabled = false;
+          say(outcome.error.message || 'Could not open the payment. Please try again.', 'error');
         }
       });
+  }
 
-      razorpay.on('payment.failed', function (e) {
-        button.disabled = false;
-        say((e && e.error && e.error.description) ||
-          'The payment did not go through. Nothing has been charged.', 'error');
-      });
+  if (!orderId) {
+    show('plan', '');
+    say('This link is missing its order.', 'error');
+    return;
+  }
 
-      button.addEventListener('click', function () {
-        say('Opening the payment window…');
-        razorpay.open();
-      });
-      razorpay.open();
-    })
-    .catch(function () {
-      say('Could not load this order. Please start the payment again from the app.', 'error');
-    });
+  status().then(function (order) {
+    var months = order.months || 1;
+    show('title', 'HisabNova ' + order.planLabel);
+    show('plan', (months === 1 ? '1 month' : months + ' months') + ' of ' + order.planLabel);
+    show('amount', '\u20B9' + (order.amount / 100).toLocaleString('en-IN', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    }));
+    // Reopening the link after paying must not charge a second time.
+    if (order.paid) return done();
+    if (returned) return confirm(0);
+    offer(order);
+    // The shopkeeper already chose to pay in the app; a second button in a
+    // second window would be a step with no meaning.
+    if (order.status === 'ACTIVE') pay(order);
+  }).catch(function () {
+    show('plan', '');
+    say('Could not load this order. Please start the payment again from the app.', 'error');
+  });
 })();
 </script>
 </body>
