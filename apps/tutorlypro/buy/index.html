@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Buy a plan — TutorlyPro</title>
-<link rel="icon" href="/apps/tutorlypro/icon-512.png">
+<link rel="icon" href="/tp/icon-512.png">
 <style>
 :root{--c:#3730A3;--accent:#3730A3;--amber:#F59E0B;--bg:#f4f4fb;--fg:#1f2330;--muted:#6b7080;--card:#fff;--line:#e3e4ee}
 @media (prefers-color-scheme:dark){:root{--accent:#A5B4FC;--bg:#12131a;--fg:#eceef5;--muted:#a3a7b6;--card:#1d1f29;--line:#2c2f3d}}
@@ -32,7 +32,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
 </head>
 <body>
 <div class="wrap">
-  <div class="card row"><img class="logo" src="/apps/tutorlypro/icon-512.png" alt=""><div><h1>TutorlyPro</h1><div class="muted">Buy or upgrade your institute's plan · Secure payment by Cashfree</div></div></div>
+  <div class="card row"><img class="logo" src="/tp/icon-512.png" alt=""><div><h1>TutorlyPro</h1><div class="muted">Buy or upgrade your institute's plan · Secure payment by Cashfree</div></div></div>
 
   <div class="card">
     <h2>1. Choose a plan</h2>
@@ -44,8 +44,8 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
 
   <div class="card" id="box"></div>
 
-  <p class="muted" style="text-align:center">Don't have TutorlyPro yet? <a href="/apps/tutorlypro/#download">Download the app</a>, create your institute (free 14-day Professional trial), then come back here.<br><br>
-  <a href="/apps/tutorlypro/terms">Terms</a> · <a href="/apps/tutorlypro/refund">Refund policy</a> · <a href="/apps/tutorlypro/privacy">Privacy</a> · <a href="mailto:support@myappscart.com">support@myappscart.com</a><br>A <a href="https://kirosys.in" target="_blank" rel="noopener">Kirosys Technology</a> company</p>
+  <p class="muted" style="text-align:center">Don't have TutorlyPro yet? <a href="/tp/#download">Download the app</a>, create your institute (free 14-day Professional trial), then come back here.<br><br>
+  <a href="/tp/terms">Terms</a> · <a href="/tp/refund">Refund policy</a> · <a href="/tp/privacy">Privacy</a> · <a href="mailto:support@myappscart.com">support@myappscart.com</a><br>A <a href="https://kirosys.in" target="_blank" rel="noopener">Kirosys Technology</a> company</p>
 </div>
 <script>
 (function () {
@@ -168,7 +168,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
     if (!institutes.length) {
       box.innerHTML = '<h2>No institute found</h2><p>' + esc(phone) + ' is not the owner of any TutorlyPro institute. Only the owner can buy a plan.</p>' +
         '<p class="muted">New to TutorlyPro? Download the app, log in with this number and create your institute. It starts with a free 14-day Professional trial.</p>' +
-        '<a class="btn" href="/apps/tutorlypro/#download">Download the app</a><button class="link" id="chg">Use a different number</button>';
+        '<a class="btn" href="/tp/#download">Download the app</a><button class="link" id="chg">Use a different number</button>';
       document.getElementById('chg').onclick = function () { idToken = ''; stepPhone(); };
       return;
     }
