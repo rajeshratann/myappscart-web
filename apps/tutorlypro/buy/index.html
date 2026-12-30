@@ -53,7 +53,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
   var FN = 'https://asia-south1-tutorlypro-990e1.cloudfunctions.net/';
   var API_KEY = 'AIzaSyDHX2txNpq0TH7FSGKlJ3zgEGZj1KBWZEc';
   var PROJECT = 'tutorlypro-990e1';
-  // Prices before 18% GST, in paise (server re-prices; this is display only).
+  // Prices with 18% GST included, in paise (server re-prices; this is display only).
   var PLANS = {
     starter: { name: 'Starter', note: '10 batches · 2 staff', monthly: 29900, annual: 299000 },
     professional: { name: 'Professional', note: 'Unlimited batches · 10 staff · online fees', monthly: 69900, annual: 699000 },
@@ -67,21 +67,23 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function rs(p) { return '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 }); }
-  function gst(p) { return Math.floor((p * 1800 + 5000) / 10000); }
+  function gst(p) { return p - Math.round(p * 10000 / 11800); } // the GST inside a price
 
   function renderPlans() {
     var h = '';
     Object.keys(PLANS).forEach(function (k) {
       var p = PLANS[k];
-      h += '<label class="opt' + (k === plan ? ' on' : '') + '"><span><input type="radio" name="plan" value="' + k + '"' + (k === plan ? ' checked' : '') + '><b>' + p.name + '</b><br><small>' + p.note + '</small></span><span>' + rs(p.monthly + gst(p.monthly)) + '<small>/mo incl. GST</small></span></label>';
+      h += '<label class="opt' + (k === plan ? ' on' : '') + '"><span><input type="radio" name="plan" value="' + k + '"' + (k === plan ? ' checked' : '') + '><b>' + p.name + '</b><br><small>' + p.note + '</small></span><span>' + rs(p.monthly) + '<small>/mo incl. GST</small></span></label>';
     });
     document.getElementById('plans').innerHTML = h;
     document.getElementById('periods').innerHTML =
       '<label class="opt' + (period === 'monthly' ? ' on' : '') + '"><span><input type="radio" name="period" value="monthly"' + (period === 'monthly' ? ' checked' : '') + '><b>Monthly</b></span></label>' +
       '<label class="opt' + (period === 'annual' ? ' on' : '') + '"><span><input type="radio" name="period" value="annual"' + (period === 'annual' ? ' checked' : '') + '><b>Yearly</b><br><small>2 months free</small></span></label>';
-    var base = PLANS[plan][period], g = gst(base);
-    document.getElementById('breakup').textContent = rs(base) + ' + ' + rs(g) + ' GST (18%)';
-    document.getElementById('total').textContent = rs(base + g) + (period === 'annual' ? '/year' : '/month') + ' incl. GST';
+    var price = PLANS[plan][period], g = gst(price);
+    document.getElementById('breakup').textContent = rs(price - g) + ' + ' + rs(g) + ' GST (18%)';
+    var amt = document.getElementById('amt');
+    if (amt) amt.textContent = rs(price);
+    document.getElementById('total').textContent = rs(price) + (period === 'annual' ? '/year' : '/month') + ' incl. GST';
   }
   document.addEventListener('change', function (e) {
     if (e.target.name === 'plan') { plan = e.target.value; renderPlans(); }
@@ -179,8 +181,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
     h += '</div><button class="btn" id="pay">Continue to payment</button><div class="bad" id="err"></div>' +
       '<p class="muted">You pay ' + '<b id="amt"></b> to Kirosys Technology through Cashfree. A GST invoice is sent after payment.</p>';
     box.innerHTML = h;
-    var base = PLANS[plan][period];
-    document.getElementById('amt').textContent = rs(base + gst(base));
+    document.getElementById('amt').textContent = rs(PLANS[plan][period]);
     var btn = document.getElementById('pay');
     btn.onclick = function () {
       busy(btn, true); err();
