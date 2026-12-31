@@ -193,7 +193,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
       h += '<label class="opt' + (p.id === iid ? ' on' : '') + '"><span><input type="radio" name="inst" value="' + esc(p.id) + '"' + (p.id === iid ? ' checked' : '') + '><b>' + esc(p.name) + '</b></span></label>';
     });
     h += '</div><label for="cp">Coupon code (optional)</label><div class="phone"><input id="cp" type="text" maxlength="20" autocapitalize="characters" value="' + esc(coupon ? coupon.code : '') + '"><button class="link" id="cpgo">Apply</button></div><p class="muted" id="cpmsg">' + esc(couponText()) + '</p><button class="btn" id="pay">Continue to payment</button><div class="bad" id="err"></div>' +
-      '<p class="muted">You pay ' + '<b id="amt"></b> to Kirosys Technology through Cashfree. Your invoice will be in the app under Subscription.</p>';
+      '<p class="muted">You pay ' + '<b id="amt"></b> to Kirosys Technologies Private Limited through Cashfree. Your invoice will be in the app under Subscription.</p>';
     box.innerHTML = h;
     document.getElementById('amt').textContent = rs(toPay());
     var cp = document.getElementById('cp');
