@@ -39,7 +39,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
     <div class="opts" id="plans"></div>
     <h2 style="margin-top:18px">Billing</h2>
     <div class="seg" id="periods"></div>
-    <div class="total"><span id="breakup" class="muted"></span><b id="total"></b></div>
+    <div class="total"><span class="muted">You pay</span><b id="total"></b></div>
   </div>
 
   <div class="card" id="box"></div>
@@ -53,7 +53,7 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
   var FN = 'https://asia-south1-tutorlypro-990e1.cloudfunctions.net/';
   var API_KEY = 'AIzaSyDHX2txNpq0TH7FSGKlJ3zgEGZj1KBWZEc';
   var PROJECT = 'tutorlypro-990e1';
-  // Prices with 18% GST included, in paise (server re-prices; this is display only).
+  // Full prices, in paise (server re-prices; this is display only).
   var PLANS = {
     starter: { name: 'Starter', note: '10 batches · 2 staff', monthly: 29900, annual: 299000 },
     professional: { name: 'Professional', note: 'Unlimited batches · 10 staff · online fees', monthly: 69900, annual: 699000 },
@@ -63,32 +63,46 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
   var plan = PLANS[q.get('plan')] ? q.get('plan') : 'professional';
   var period = q.get('period') === 'annual' ? 'annual' : 'monthly';
   var phone = '', idToken = '', institutes = [], iid = '';
+  var coupon = null;
   var box = document.getElementById('box');
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function rs(p) { return '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 }); }
-  function gst(p) { return p - Math.round(p * 10000 / 11800); } // the GST inside a price
+
+  // A checked coupon that fits the chosen plan (the server checks and prices again).
+  function offer() {
+    if (!coupon || (coupon.planIds.length && coupon.planIds.indexOf(plan) < 0) || (coupon.periods.length && coupon.periods.indexOf(period) < 0)) return null;
+    return coupon;
+  }
+  function toPay() {
+    var p = PLANS[plan][period], o = offer();
+    return o && o.type === 'percent' ? Math.round(p * (100 - o.percent) / 10000) * 100 : p;
+  }
+  function couponText() {
+    if (!coupon) return '';
+    if (!offer()) return coupon.code + ' is not for this plan.';
+    return coupon.code + ': ' + (coupon.type === 'percent' ? coupon.percent + '% off' : '+' + coupon.months + ' month' + (coupon.months > 1 ? 's' : '') + ' free');
+  }
 
   function renderPlans() {
     var h = '';
     Object.keys(PLANS).forEach(function (k) {
       var p = PLANS[k];
-      h += '<label class="opt' + (k === plan ? ' on' : '') + '"><span><input type="radio" name="plan" value="' + k + '"' + (k === plan ? ' checked' : '') + '><b>' + p.name + '</b><br><small>' + p.note + '</small></span><span>' + rs(p.monthly) + '<small>/mo incl. GST</small></span></label>';
+      h += '<label class="opt' + (k === plan ? ' on' : '') + '"><span><input type="radio" name="plan" value="' + k + '"' + (k === plan ? ' checked' : '') + '><b>' + p.name + '</b><br><small>' + p.note + '</small></span><span>' + rs(p.monthly) + '<small>/mo</small></span></label>';
     });
     document.getElementById('plans').innerHTML = h;
     document.getElementById('periods').innerHTML =
       '<label class="opt' + (period === 'monthly' ? ' on' : '') + '"><span><input type="radio" name="period" value="monthly"' + (period === 'monthly' ? ' checked' : '') + '><b>Monthly</b></span></label>' +
       '<label class="opt' + (period === 'annual' ? ' on' : '') + '"><span><input type="radio" name="period" value="annual"' + (period === 'annual' ? ' checked' : '') + '><b>Yearly</b><br><small>2 months free</small></span></label>';
-    var price = PLANS[plan][period], g = gst(price);
-    document.getElementById('breakup').textContent = rs(price - g) + ' + ' + rs(g) + ' GST (18%)';
+    var price = toPay();
     var amt = document.getElementById('amt');
-    if (amt) amt.textContent = rs(price);
-    document.getElementById('total').textContent = rs(price) + (period === 'annual' ? '/year' : '/month') + ' incl. GST';
+    if (amt) { amt.textContent = rs(price); document.getElementById('cpmsg').textContent = couponText(); }
+    document.getElementById('total').textContent = rs(price) + (period === 'annual' ? '/year' : '/month');
   }
   document.addEventListener('change', function (e) {
     if (e.target.name === 'plan') { plan = e.target.value; renderPlans(); }
     if (e.target.name === 'period') { period = e.target.value; renderPlans(); }
-    if (e.target.name === 'inst') { iid = e.target.value; renderInstitutes(); }
+    if (e.target.name === 'inst') { iid = e.target.value; coupon = null; renderInstitutes(); renderPlans(); }
   });
 
   function call(name, data, auth) {
@@ -178,14 +192,27 @@ input:focus{outline:2px solid var(--accent);border-color:transparent}
     institutes.forEach(function (p) {
       h += '<label class="opt' + (p.id === iid ? ' on' : '') + '"><span><input type="radio" name="inst" value="' + esc(p.id) + '"' + (p.id === iid ? ' checked' : '') + '><b>' + esc(p.name) + '</b></span></label>';
     });
-    h += '</div><button class="btn" id="pay">Continue to payment</button><div class="bad" id="err"></div>' +
-      '<p class="muted">You pay ' + '<b id="amt"></b> to Kirosys Technology through Cashfree. A GST invoice is sent after payment.</p>';
+    h += '</div><label for="cp">Coupon code (optional)</label><div class="phone"><input id="cp" type="text" maxlength="20" autocapitalize="characters" value="' + esc(coupon ? coupon.code : '') + '"><button class="link" id="cpgo">Apply</button></div><p class="muted" id="cpmsg">' + esc(couponText()) + '</p><button class="btn" id="pay">Continue to payment</button><div class="bad" id="err"></div>' +
+      '<p class="muted">You pay ' + '<b id="amt"></b> to Kirosys Technology through Cashfree. Your invoice will be in the app under Subscription.</p>';
     box.innerHTML = h;
-    document.getElementById('amt').textContent = rs(PLANS[plan][period]);
+    document.getElementById('amt').textContent = rs(toPay());
+    var cp = document.getElementById('cp');
+    document.getElementById('cpgo').onclick = function () {
+      var code = cp.value.trim();
+      coupon = null; err(); renderPlans();
+      if (!code) return;
+      call('checkCoupon', { instituteId: iid, code: code }, true).then(function (c) {
+        if (c.type !== 'free') { coupon = c; renderPlans(); return; }
+        if (!window.confirm(c.months + ' month(s) of ' + PLANS[c.planIds[0]].name + ' free, no payment. Use this coupon now?')) return;
+        return call('redeemCoupon', { instituteId: iid, code: c.code }, true).then(function () {
+          box.innerHTML = '<h2>Your plan is active</h2><p>' + esc(PLANS[c.planIds[0]].name) + ' is on for your institute. You can return to the app.</p>';
+        });
+      }).catch(function (e) { err(friendly(e)); });
+    };
     var btn = document.getElementById('pay');
     btn.onclick = function () {
       busy(btn, true); err();
-      call('createPlanOrder', { instituteId: iid, planId: plan, period: period }, true)
+      call('createPlanOrder', { instituteId: iid, planId: plan, period: period, coupon: offer() ? coupon.code : null }, true)
         .then(function (r) { location.href = r.url; })
         .catch(function (e) { busy(btn, false, 'Continue to payment'); err(friendly(e)); });
     };
