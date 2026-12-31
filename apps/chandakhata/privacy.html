@@ -122,7 +122,7 @@
 <main>
 
   <div class="stamp">
-    📅 &nbsp;<strong>Last updated:</strong> 23 December 2026 &nbsp;·&nbsp; Applies to the ChandaKhata app and its public receipt and accounts pages.
+    📅 &nbsp;<strong>Last updated:</strong> 31 December 2026 &nbsp;·&nbsp; Applies to the ChandaKhata app and its public receipt and accounts pages.
   </div>
 
   <div class="card">
@@ -152,7 +152,9 @@
     <ul>
       <li>Donations, pledges, expenses, cash handovers between collectors and the treasurer, approvals, and an audit log of who changed what.</li>
       <li><strong>Bill photos</strong> attached to expenses.</li>
-      <li>Payment records for Premium and messaging-credit purchases (what was bought and when — not card or bank details).</li>
+      <li>Payment records for Premium, messaging-credit and event pack purchases (what was bought and when — not card or bank details). If you buy an event pack on our website, we also keep the mobile number it is for, the buyer's name, and the email address if you give one.</li>
+      <li><strong>Help messages</strong> — what you write to us in Help &amp; support in the app, and our answers.</li>
+      <li><strong>Crash reports</strong> — if the app closes or fails unexpectedly, Firebase Crashlytics sends us the technical details: the error, your phone model, Android or iOS version, app version, and an ID made for that installation. We do not add your name, mobile number or any donor's details to these reports.</li>
     </ul>
     <h3>Location (only when you tap 📍)</h3>
     <p>When a collector taps the 📍 button next to a donor's address, the app reads the phone's current location once, turns it into a postal address on the phone, and fills the address box. Only that address text is saved, and only if the collector keeps it. GPS coordinates are not stored or sent to us, and the app never uses location in the background. Android or iOS asks for permission the first time; you can say no and type the address instead.</p>
@@ -183,7 +185,7 @@
         <tbody>
           <tr>
             <td><strong>Google Firebase</strong></td>
-            <td>Authentication, database (Firestore), file storage (Storage), server code (Cloud Functions) and push notifications (Cloud Messaging)</td>
+            <td>Authentication, database (Firestore), file storage (Storage), server code (Cloud Functions), push notifications (Cloud Messaging) and crash reports (Crashlytics)</td>
             <td>Account details, event records, bill photos and push tokens. Stored in Google Cloud's <strong>asia-south1</strong> (Mumbai) region where the service allows a region choice.</td>
           </tr>
           <tr>
